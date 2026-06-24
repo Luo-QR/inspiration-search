@@ -1,0 +1,9 @@
+{
+  "name": "inspiration-library",
+  "version": "2.0.0",
+  "description": "设计师灵感库 - 花瓣网设计素材搜索",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {}
+}

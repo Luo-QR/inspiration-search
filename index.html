@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>设计师灵感库</title>
+<style>
+/* ========== Reset & Base ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary: #667eea;
+  --primary-dark: #5a6fd6;
+  --accent: #764ba2;
+  --bg: #f8f9fc;
+  --card-bg: #ffffff;
+  --text: #2d3748;
+  --text-secondary: #718096;
+  --border: #e2e8f0;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-hover: 0 8px 30px rgba(0,0,0,0.12);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ========== Header ========== */
+.header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.logo h1 {
+  font-size: 20px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.platform-badge {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #f0f0f5;
+  color: #666;
+  font-weight: 500;
+}
+.platform-badge.active {
+  background: rgba(102, 126, 234, 0.12);
+  color: var(--primary);
+  font-weight: 600;
+  border: 1px solid rgba(102, 126, 234, 0.3);
+}
+.platform-badge.inactive { opacity: 0.5; }
+.header-info { display: flex; gap: 8px; }
+.deploy-badge {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(0,0,0,0.06);
+  color: #333;
+  font-weight: 600;
+}
+
+/* ========== Search Section ========== */
+.search-section {
+  background: linear-gradient(135deg, #667eea08, #764ba208);
+  padding: 32px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.search-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.search-box {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: white;
+  border-radius: var(--radius);
+  padding: 6px 6px 6px 18px;
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.12);
+  border: 2px solid transparent;
+  transition: var(--transition);
+}
+.search-box:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 4px 24px rgba(102, 126, 234, 0.2);
+}
+.search-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  padding: 10px 0;
+  color: var(--text);
+  background: transparent;
+}
+.search-box input::placeholder { color: #cbd5e0; }
+.btn-primary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.35);
+}
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Quick Tags */
+.quick-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  align-items: center;
+}
+.tag-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-right: 4px;
+}
+.tag {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background: white;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 500;
+}
+.tag:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: rgba(102, 126, 234, 0.04);
+}
+.tag:active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* Source Toggles */
+.source-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 12px;
+  align-items: center;
+}
+.source-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ========== Status Bar ========== */
+.status-bar {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 16px 24px;
+  text-align: center;
+}
+.status-bar.hidden { display: none; }
+.status-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+}
+.status-text.success { color: #48bb78; }
+.status-text.error { color: #fc8181; }
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ========== Tabs ========== */
+.tab-bar {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+}
+.tab-bar.hidden { display: none; }
+.tab {
+  padding: 14px 20px;
+  border: none;
+  background: none;
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: var(--transition);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.tab:hover { color: var(--text); }
+.tab.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  font-weight: 600;
+}
+
+/* ========== Gallery ========== */
+.gallery {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+  min-height: 300px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-secondary);
+}
+.empty-state h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+.empty-state p { font-size: 14px; max-width: 500px; margin: 0 auto; line-height: 1.8; }
+.empty-state.hidden { display: none; }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* Image Card */
+.image-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  cursor: pointer;
+  position: relative;
+}
+.image-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+.image-card .card-img-wrapper {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  background: #f0f0f5;
+}
+.image-card .card-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.image-card:hover .card-img-wrapper img { transform: scale(1.05); }
+.image-card .card-platform-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  color: white;
+  z-index: 2;
+}
+.tag-behance { background: #0057ff; }
+.tag-dribbble { background: #ea4c89; }
+.tag-zcool { background: #ff6b35; }
+.tag-huaban { background: #e53935; }
+
+.image-card .card-info { padding: 12px 14px; }
+.image-card .card-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.image-card .card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.card-source-link {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+.card-source-link:hover { opacity: 1; color: var(--primary); }
+.image-card .btn-download-small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.image-card .btn-download-small:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* Loading Skeleton */
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.skeleton-grid.hidden { display: none; }
+.skeleton-card {
+  height: 240px;
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, #f0f0f5 25%, #e8e8f0 50%, #f0f0f5 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ========== Lightbox ========== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox.hidden { display: none; }
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(4px);
+}
+.lightbox-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.lightbox-close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 36px;
+  cursor: pointer;
+  line-height: 1;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+.lightbox-close:hover { opacity: 1; }
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.15);
+  border: none;
+  color: white;
+  font-size: 48px;
+  width: 50px;
+  height: 80px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.lightbox-nav:hover { background: rgba(255,255,255,0.25); }
+.lightbox-prev { left: -60px; }
+.lightbox-next { right: -60px; }
+.lightbox-image-container {
+  max-width: 100%;
+  max-height: 75vh;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.lightbox-image-container img {
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+}
+.lightbox-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  color: white;
+}
+.lightbox-title { font-size: 14px; font-weight: 500; }
+.lightbox-platform {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  color: white;
+  font-weight: 600;
+}
+.btn-download {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 8px;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-download:hover { background: rgba(255,255,255,0.25); }
+
+/* ========== Footer ========== */
+.footer {
+  text-align: center;
+  padding: 32px 24px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 16px;
+  }
+  .search-box {
+    flex-direction: column;
+    padding: 10px;
+  }
+  .search-box input { width: 100%; padding: 8px 0; }
+  .btn-primary { width: 100%; justify-content: center; }
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  .gallery { padding: 12px; }
+  .lightbox-nav { width: 36px; height: 50px; font-size: 32px; }
+  .lightbox-prev { left: -10px; }
+  .lightbox-next { right: -10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#667eea"/><stop offset="1" stop-color="#764ba2"/></linearGradient></defs>
+        <rect width="32" height="32" rx="8" fill="url(#logoGrad)"/>
+        <path d="M8 20l5-8 4 6 3-5 4 7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+      <h1>设计师灵感库</h1>
+    </div>
+    <div class="header-info">
+      <span class="platform-badge active">花瓣 · 主力数据源</span>
+      <span class="deploy-badge">&#x2601; Vercel 云端版</span>
+    </div>
+  </div>
+</header>
+
+<!-- Search Section -->
+<section class="search-section">
+  <div class="search-container">
+    <div class="search-box">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="flex-shrink:0">
+        <circle cx="9" cy="9" r="6" stroke="#999" stroke-width="2"/>
+        <path d="M14 14l4 4" stroke="#999" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input type="text" id="searchInput" placeholder="输入灵感关键词，如：奶油风家居设计、品牌VI、极简主义..." autocomplete="off" />
+      <button id="searchBtn" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <circle cx="8" cy="8" r="6" stroke="white" stroke-width="2"/>
+          <path d="M12.5 12.5L16 16" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        搜索灵感
+      </button>
+    </div>
+    <div class="quick-tags">
+      <span class="tag-label">快捷搜索：</span>
+      <button class="tag" data-keyword="奶油风家居设计">奶油风</button>
+      <button class="tag" data-keyword="侘寂风设计">侘寂风</button>
+      <button class="tag" data-keyword="极简主义家居">极简主义</button>
+      <button class="tag" data-keyword="日式家居设计">日式家居</button>
+      <button class="tag" data-keyword="新中式风格">新中式</button>
+      <button class="tag" data-keyword="工业风设计">工业风</button>
+      <button class="tag" data-keyword="品牌VI设计">品牌VI</button>
+      <button class="tag" data-keyword="包装设计">包装设计</button>
+      <button class="tag" data-keyword="Logo设计">Logo设计</button>
+      <button class="tag" data-keyword="海报设计">海报设计</button>
+      <button class="tag" data-keyword="插画设计">插画设计</button>
+      <button class="tag" data-keyword="UI界面设计">UI设计</button>
+    </div>
+  </div>
+</section>
+
+<!-- Status Bar -->
+<section id="statusBar" class="status-bar hidden">
+  <div class="status-content">
+    <span id="statusText" class="status-text">
+      <span class="spinner"></span>正在搜索...
+    </span>
+  </div>
+</section>
+
+<!-- Tab Bar -->
+<section id="tabBar" class="tab-bar hidden">
+  <button class="tab active" data-platform="all">全部 (<span id="countAll">0</span>)</button>
+  <button class="tab" data-platform="huaban">花瓣 (<span id="countHuaban">0</span>)</button>
+</section>
+
+<!-- Gallery -->
+<section id="gallery" class="gallery">
+  <div id="emptyState" class="empty-state">
+    <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+      <rect x="10" y="15" width="60" height="50" rx="8" stroke="#ddd" stroke-width="2" fill="#f5f5f5"/>
+      <circle cx="30" cy="35" r="8" stroke="#ddd" stroke-width="2"/>
+      <path d="M55 50l-8-10-6 8-4-5-8 10" stroke="#ddd" stroke-width="2" fill="none"/>
+    </svg>
+    <h2>开始探索设计灵感</h2>
+    <p>在上方搜索框输入关键词，从花瓣网获取设计灵感图片</p>
+  </div>
+  <div id="galleryGrid" class="gallery-grid"></div>
+</section>
+
+<!-- Loading Skeleton -->
+<div id="loadingSkeleton" class="skeleton-grid hidden">
+  <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+  <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+  <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox hidden">
+  <div class="lightbox-backdrop"></div>
+  <div class="lightbox-content">
+    <button class="lightbox-close">&times;</button>
+    <button class="lightbox-nav lightbox-prev">&lsaquo;</button>
+    <button class="lightbox-nav lightbox-next">&rsaquo;</button>
+    <div class="lightbox-image-container">
+      <img id="lightboxImage" src="" alt="" referrerpolicy="no-referrer" crossorigin="anonymous" />
+    </div>
+    <div class="lightbox-info">
+      <span id="lightboxTitle" class="lightbox-title"></span>
+      <span id="lightboxPlatform" class="lightbox-platform"></span>
+      <button id="lightboxDownload" class="btn-download">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M8 2v8M4 7l4 4 4-4M2 12v2h12v-2" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        下载图片
+      </button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>灵感来源：花瓣 · Behance · Dribbble · 站酷 | 仅供个人灵感参考 | 云端部署版</p>
+</footer>
+
+<script>
+// ============ State ============
+const state = {
+  allImages: [],
+  activeTab: 'all',
+  lightboxIndex: -1,
+  isSearching: false
+};
+
+// ============ DOM Helpers ============
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => document.querySelectorAll(sel);
+
+// ============ Platform Config ============
+const platformColors = {
+  behance: 'tag-behance',
+  dribbble: 'tag-dribbble',
+  zcool: 'tag-zcool',
+  huaban: 'tag-huaban'
+};
+const platformNames = {
+  behance: 'Behance',
+  dribbble: 'Dribbble',
+  zcool: '\u7ad9\u9177',
+  huaban: '\u82b1\u74e3'
+};
+
+// ============ Elements ============
+const els = {
+  searchInput: $('#searchInput'),
+  searchBtn: $('#searchBtn'),
+  statusBar: $('#statusBar'),
+  statusText: $('#statusText'),
+  tabBar: $('#tabBar'),
+  tabs: $$('.tab'),
+  galleryGrid: $('#galleryGrid'),
+  emptyState: $('#emptyState'),
+  loadingSkeleton: $('#loadingSkeleton'),
+  lightbox: $('#lightbox'),
+  lightboxImage: $('#lightboxImage'),
+  lightboxTitle: $('#lightboxTitle'),
+  lightboxPlatform: $('#lightboxPlatform'),
+  lightboxDownload: $('#lightboxDownload'),
+  countAll: $('#countAll'),
+  countHuaban: $('#countHuaban'),
+  tags: $$('.tag')
+};
+
+// ============ Event Listeners ============
+els.searchBtn.addEventListener('click', startSearch);
+els.searchInput.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') startSearch();
+});
+
+// Quick tags
+els.tags.forEach(function(tag) {
+  tag.addEventListener('click', function() {
+    els.searchInput.value = tag.dataset.keyword;
+    startSearch();
+  });
+});
+
+// Platform tabs
+els.tabs.forEach(function(tab) {
+  tab.addEventListener('click', function() {
+    els.tabs.forEach(function(t) { t.classList.remove('active'); });
+    tab.classList.add('active');
+    state.activeTab = tab.dataset.platform;
+    renderGallery();
+  });
+});
+
+// Lightbox
+$('.lightbox-close').addEventListener('click', closeLightbox);
+$('.lightbox-backdrop').addEventListener('click', closeLightbox);
+$('.lightbox-prev').addEventListener('click', function() { navigateLightbox(-1); });
+$('.lightbox-next').addEventListener('click', function() { navigateLightbox(1); });
+document.addEventListener('keydown', function(e) {
+  if (els.lightbox.classList.contains('hidden')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') navigateLightbox(-1);
+  if (e.key === 'ArrowRight') navigateLightbox(1);
+});
+
+// ============ Search ============
+async function startSearch() {
+  var query = els.searchInput.value.trim();
+  if (!query) {
+    els.searchInput.focus();
+    els.searchInput.style.borderColor = '#fc8181';
+    setTimeout(function() { els.searchInput.style.borderColor = ''; }, 2000);
+    return;
+  }
+
+  // Reset state
+  state.allImages = [];
+  state.activeTab = 'all';
+  state.lightboxIndex = -1;
+
+  // UI: show loading
+  els.emptyState.classList.add('hidden');
+  els.galleryGrid.innerHTML = '';
+  els.loadingSkeleton.classList.remove('hidden');
+  els.tabBar.classList.add('hidden');
+
+  // Show status bar
+  els.statusBar.classList.remove('hidden');
+  els.statusText.innerHTML = '<span class="spinner"></span>\u6b63\u5728\u641c\u7d22 "' + query + '" \u7684\u7075\u611f\u56fe\u7247...';
+  els.statusText.className = 'status-text';
+
+  els.searchBtn.disabled = true;
+  state.isSearching = true;
+
+  try {
+    var res = await fetch('/api/search', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query: query })
+    });
+
+    var data = await res.json();
+
+    if (data.error) {
+      throw new Error(data.error);
+    }
+
+    state.allImages = data.images || [];
+
+    // Update UI
+    els.loadingSkeleton.classList.add('hidden');
+    els.tabBar.classList.remove('hidden');
+
+    // Reset tabs
+    els.tabs.forEach(function(t) { t.classList.remove('active'); });
+    els.tabs[0].classList.add('active');
+    state.activeTab = 'all';
+
+    if (state.allImages.length > 0) {
+      els.statusText.innerHTML = '\u2705 \u641c\u7d22\u5b8c\u6210\uff01\u5171\u83b7\u53d6 ' + state.allImages.length + ' \u5f20\u7075\u611f\u56fe\u7247';
+      els.statusText.className = 'status-text success';
+      renderGallery();
+    } else {
+      els.statusText.innerHTML = '\u26a0\ufe0f \u672a\u627e\u5230\u76f8\u5173\u56fe\u7247\uff0c\u8bf7\u5c1d\u8bd5\u5176\u4ed6\u5173\u952e\u8bcd';
+      els.statusText.className = 'status-text';
+      els.emptyState.classList.remove('hidden');
+      els.emptyState.querySelector('h2').textContent = '\u672a\u627e\u5230\u76f8\u5173\u56fe\u7247';
+      els.emptyState.querySelector('p').textContent = '\u641c\u7d22 "' + query + '" \u6ca1\u6709\u7ed3\u679c\uff0c\u8bf7\u5c1d\u8bd5\u5176\u4ed6\u5173\u952e\u8bcd';
+    }
+  } catch (err) {
+    els.statusText.innerHTML = '\u274c \u641c\u7d22\u5931\u8d25: ' + err.message;
+    els.statusText.className = 'status-text error';
+    els.loadingSkeleton.classList.add('hidden');
+    els.emptyState.classList.remove('hidden');
+    console.error('Search error:', err);
+  }
+
+  els.searchBtn.disabled = false;
+  state.isSearching = false;
+}
+
+// ============ Gallery ============
+function renderGallery() {
+  var filtered = state.activeTab === 'all'
+    ? state.allImages
+    : state.allImages.filter(function(img) { return img.platform === state.activeTab; });
+
+  els.emptyState.classList.add('hidden');
+
+  els.galleryGrid.innerHTML = filtered.map(function(img, idx) {
+    var globalIdx = state.allImages.indexOf(img);
+    var displayUrl = img.url;
+    var sourceAttribution = img.sourceUrl
+      ? '<a class="card-source-link" href="' + img.sourceUrl + '" target="_blank" onclick="event.stopPropagation()">\ud83d\udd17 \u6765\u6e90</a>'
+      : '';
+
+    return '<div class="image-card" data-index="' + globalIdx + '" onclick="openLightbox(' + globalIdx + ')">' +
+      '<div class="card-img-wrapper">' +
+        '<img src="' + displayUrl + '" alt="' + img.title + '" loading="lazy" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.src=\'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 260 195%22><rect fill=%22%23f0f0f5%22 width=%22260%22 height=%22195%22/><text x=%22130%22 y=%22100%22 text-anchor=%22middle%22 fill=%22%23ccc%22 font-size=%2214%22>\u52a0\u8f7d\u4e2d</text></svg>\'">' +
+        '<span class="card-platform-tag ' + (platformColors[img.platform] || '') + '">' + (platformNames[img.platform] || img.platform) + '</span>' +
+      '</div>' +
+      '<div class="card-info">' +
+        '<div class="card-title">' + (img.title || '\u65e0\u6807\u9898') + '</div>' +
+        '<div class="card-actions">' +
+          sourceAttribution +
+          '<button class="btn-download-small" onclick="event.stopPropagation(); downloadImage(\'' + (img.fullUrl || img.url) + '\', \'' + (img.title || '').replace(/'/g, "\\'") + '\')">' +
+            '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v8M3 6l4 4 4-4M1 10v2h12v-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+            '\u4e0b\u8f7d' +
+          '</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  updateTabCounts();
+}
+
+function updateTabCounts() {
+  els.countAll.textContent = state.allImages.length;
+  els.countHuaban.textContent = state.allImages.filter(function(img) { return img.platform === 'huaban'; }).length;
+}
+
+// ============ Lightbox ============
+function openLightbox(index) {
+  state.lightboxIndex = index;
+  updateLightbox();
+  els.lightbox.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  els.lightbox.classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+function navigateLightbox(dir) {
+  var filtered = state.allImages;
+  if (filtered.length === 0) return;
+  var newIdx = state.lightboxIndex + dir;
+  if (newIdx < 0) newIdx = filtered.length - 1;
+  if (newIdx >= filtered.length) newIdx = 0;
+  state.lightboxIndex = newIdx;
+  updateLightbox();
+}
+
+function updateLightbox() {
+  var img = state.allImages[state.lightboxIndex];
+  if (!img) return;
+  els.lightboxImage.src = img.fullUrl || img.url;
+  els.lightboxTitle.textContent = img.title || '\u65e0\u6807\u9898';
+  els.lightboxPlatform.textContent = platformNames[img.platform] || img.platform;
+  els.lightboxPlatform.className = 'lightbox-platform ' + (platformColors[img.platform] || '');
+  els.lightboxDownload.onclick = function() { downloadImage(img.fullUrl || img.url, img.title); };
+}
+
+// ============ Download ============
+function downloadImage(url, title) {
+  var img = state.allImages.find(function(i) { return i.url === url || i.fullUrl === url; });
+  var downloadUrl = (img && img.fullUrl) ? img.fullUrl : url;
+  var safeTitle = ((title || img?.title || '\u7075\u611f\u56fe\u7247')).replace(/[<>:"/\\|?*]/g, '_');
+  var proxyUrl = '/api/download?url=' + encodeURIComponent(downloadUrl);
+  var a = document.createElement('a');
+  a.href = proxyUrl;
+  a.download = safeTitle + '.jpg';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+// ============ Init ============
+console.log('\ud83c\udfa8 \u8bbe\u8ba1\u5e08\u7075\u611f\u5e93\u5df2\u5c31\u7eea (\u4e91\u7aef\u7248)');
+</script>
+
+</body>
+</html>
